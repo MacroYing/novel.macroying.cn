@@ -6,6 +6,7 @@ export interface SidebarItem {
   text: string
   link?: string
   items?: SidebarItem[]
+  collapsed?: boolean
 }
 
 const here = path.dirname(fileURLToPath(import.meta.url))
@@ -37,18 +38,10 @@ function readMeta(file: string): { title?: string; order?: number } {
   return { title, order }
 }
 
-/**
- * 扫描某个栏目目录，生成侧边栏条目：
- * 目录（index.md）固定在最前，其余按 frontmatter order（没有则按文件名自然排序）。
- * 新增章节只要往对应目录扔一个 .md 文件即可，不用再改 config。
- */
-export function sectionSidebar(section: string): SidebarItem[] {
-  const dir = path.join(docsRoot, section)
-  const base = `/${section}/`
-  const items: SidebarItem[] = [{ text: '目录', link: base }]
-  if (!fs.existsSync(dir)) return items
-
-  const names = fs
+/** 一个目录下的 .md 文件（排除 index.md、_ 与 . 开头） */
+function markdownFiles(dir: string): string[] {
+  if (!fs.existsSync(dir)) return []
+  return fs
     .readdirSync(dir, { withFileTypes: true })
     .filter(
       (entry) =>
@@ -59,8 +52,31 @@ export function sectionSidebar(section: string): SidebarItem[] {
         !entry.name.startsWith('.'),
     )
     .map((entry) => entry.name)
+}
 
-  const chapters = names
+/** 子目录（排除 . 与 _ 开头），按目录名自然排序后交给调用方再按 order 排 */
+function subdirectories(dir: string): string[] {
+  if (!fs.existsSync(dir)) return []
+  return fs
+    .readdirSync(dir, { withFileTypes: true })
+    .filter(
+      (entry) =>
+        entry.isDirectory() &&
+        !entry.name.startsWith('_') &&
+        !entry.name.startsWith('.'),
+    )
+    .map((entry) => entry.name)
+}
+
+interface Chapter {
+  name: string
+  text: string
+  order: number
+}
+
+/** 收集目录下的章节并按「order 升序 → 文件名自然排序」排好 */
+function collectChapters(dir: string): Chapter[] {
+  return markdownFiles(dir)
     .map((name) => {
       const meta = readMeta(path.join(dir, name))
       return {
@@ -73,12 +89,61 @@ export function sectionSidebar(section: string): SidebarItem[] {
       (a, b) =>
         a.order - b.order || a.name.localeCompare(b.name, 'zh-CN', { numeric: true }),
     )
+}
 
-  for (const chapter of chapters) {
+/** 章节数组 → 侧边栏条目 */
+function toItems(chapters: Chapter[], base: string): SidebarItem[] {
+  return chapters.map((chapter) => ({
+    text: chapter.text,
+    link: `${base}${chapter.name.replace(/\.md$/, '.html')}`,
+  }))
+}
+
+/**
+ * 扫描某个栏目目录，生成侧边栏条目：
+ * 1. 目录（index.md）固定在最前；
+ * 2. 平铺在本目录的章节按 frontmatter order（没有则按文件名自然排序）；
+ * 3. 子目录按「分卷」处理，每卷是一个可折叠分组；卷内章节同样按 order/文件名排序。
+ *    卷目录里放 index.md 时，用它作为卷名与卷首页链接，否则卷名取目录名。
+ * 新增章节或分卷只要建目录/文件即可，不用再改 config。
+ */
+export function sectionSidebar(section: string): SidebarItem[] {
+  const dir = path.join(docsRoot, section)
+  const base = `/${section}/`
+  const items: SidebarItem[] = [{ text: '目录', link: base }]
+  if (!fs.existsSync(dir)) return items
+
+  // 平铺章节
+  items.push(...toItems(collectChapters(dir), base))
+
+  // 分卷
+  const volumes = subdirectories(dir)
+    .map((name) => {
+      const volumeDir = path.join(dir, name)
+      const meta = readMeta(path.join(volumeDir, 'index.md'))
+      const hasIndex = fs.existsSync(path.join(volumeDir, 'index.md'))
+      return {
+        name,
+        meta,
+        hasIndex,
+        chapters: toItems(collectChapters(volumeDir), `${base}${name}/`),
+      }
+    })
+    .sort(
+      (a, b) =>
+        (a.meta.order ?? Number.POSITIVE_INFINITY) -
+          (b.meta.order ?? Number.POSITIVE_INFINITY) ||
+        a.name.localeCompare(b.name, 'zh-CN', { numeric: true }),
+    )
+
+  for (const volume of volumes) {
     items.push({
-      text: chapter.text,
-      link: `${base}${chapter.name.replace(/\.md$/, '.html')}`,
+      text: volume.meta.title ?? volume.name,
+      link: volume.hasIndex ? `${base}${volume.name}/` : undefined,
+      items: volume.chapters,
+      collapsed: false,
     })
   }
+
   return items
 }

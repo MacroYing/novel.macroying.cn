@@ -9,6 +9,10 @@
   - frontmatter 写 pageClass: chapter-page（正文页样式）
   - 标题取 frontmatter title，没写则取第一个一级标题
   - 顺序按 frontmatter order，没写则按文件名排序（chapter-01、chapter-02…）
+
+按卷分类：新建一个子目录（如 第一卷/），把该卷的章节放进去即可，
+侧边栏会生成可折叠的分卷分组；卷目录里放一个 index.md 就作为卷首页与卷名，
+它自己的 frontmatter order 决定卷之间的先后。
 -->
 
 ## 目录
