@@ -7,9 +7,11 @@ pageClass: chapter-page
 # 第一章 启程
 
 **无界有边：灼以微光**
+
 **Boundless Borderland: Luminescence**
 
 Chapter 1
+
 Beginning of the Journey
 
 ## 目录
