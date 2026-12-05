@@ -6,6 +6,10 @@ export default defineConfig({
   title: 'macroSpace',
   description: 'MacroYing 的文学小站 —— 只送大脑。',
 
+  // 站内链接与规范化 URL 一律不带 .html；热铁盒会把 /about 映射到 about.html，
+  // 目录（如 /bounbo/）则用 index.html。开启后地址栏统一为无扩展名形式。
+  cleanUrls: true,
+
   head: [
     ['link', { rel: 'icon', href: '/images/favicon.ico' }],
     ['meta', { name: 'theme-color', content: '#18794e' }],
@@ -31,7 +35,7 @@ export default defineConfig({
       { text: '无界有边', link: '/bounbo/' },
       { text: '设定集', link: '/settings/' },
       { text: '短篇', link: '/stories/' },
-      { text: '关于', link: '/about.html' },
+      { text: '关于', link: '/about' },
     ],
 
     // 三个栏目自动扫描目录生成侧边栏：新建 .md 即入目录，
@@ -46,8 +50,8 @@ export default defineConfig({
           text: '站点',
           items: [
             { text: '首页', link: '/' },
-            { text: '关于', link: '/about.html' },
-            { text: '版权与转载', link: '/copyright.html' },
+            { text: '关于', link: '/about' },
+            { text: '版权与转载', link: '/copyright' },
           ],
         },
       ],

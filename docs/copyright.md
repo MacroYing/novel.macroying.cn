@@ -19,4 +19,4 @@
 除文字内容外，本站的页面结构、排版与样式采用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans) 授权，
 可署名、非商业地分享与改编。
 
-文字作品不在此授权范围内，两类内容分开授权，请勿混用。授权条款全文见仓库根目录的 [LICENSE](https://github.com/MacroYing/novel.macroying.cn/blob/main/LICENSE)，联络方式见[关于页](/about.html)。
+文字作品不在此授权范围内，两类内容分开授权，请勿混用。授权条款全文见仓库根目录的 [LICENSE](https://github.com/MacroYing/novel.macroying.cn/blob/main/LICENSE)，联络方式见[关于页](/about)。

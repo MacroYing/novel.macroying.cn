@@ -20,7 +20,7 @@ hero:
       link: /stories/
     - theme: alt
       text: 关于
-      link: /about.html
+      link: /about
 
 features:
   - icon: auto_stories

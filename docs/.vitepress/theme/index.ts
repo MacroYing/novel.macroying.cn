@@ -81,6 +81,16 @@ export default {
     DefaultTheme.enhanceApp?.(ctx)
     if (!isBrowser) return
 
+    // 地址栏规范化：站点已开启 cleanUrls，手动输入/旧书签里的 .html 地址
+    // 统一成无扩展名形式（/index.html → /，/about.html → /about）。
+    const pathname = window.location.pathname
+    if (/\.html$/.test(pathname) && !/^\/404(\.html)?$/.test(pathname)) {
+      const clean = pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '')
+      if (clean !== pathname) {
+        window.history.replaceState(null, '', clean + window.location.search + window.location.hash)
+      }
+    }
+
     // 首屏与每次客户端路由切换后，新渲染的正文里都要重新包一遍
     ctx.router!.onAfterRouteChange = async () => {
       await nextTick()

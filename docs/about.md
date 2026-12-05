@@ -14,7 +14,7 @@ macroSpace 是个人文学创作站点，收录作者创作的小说、短篇与
 
 本站以 VitePress 2 构建，采用绿色主题，托管于 [novel.macroying.cn](https://novel.macroying.cn)。其他内容与作品见主站 [macroying.cn](https://macroying.cn/)。
 
-页面与排版的授权条款见[版权与转载](/copyright.html)；文字作品的著作权归作者所有。
+页面与排版的授权条款见[版权与转载](/copyright)；文字作品的著作权归作者所有。
 
 ## 联络
 
