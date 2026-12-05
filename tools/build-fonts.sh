@@ -102,5 +102,47 @@ open(path, 'w', encoding='utf-8').write(css)
 PY
 done
 
-ls -lh "$OUT"/sarasa-gothic-sc-*
+# ---------- 代码字体：JetBrains Mono 子集（缺字回退到更纱黑体 SC） ----------
+JBM_VERSION=2.304
+JBM_ASSET="JetBrainsMono-$JBM_VERSION.zip"
+JBM_URL="https://github.com/JetBrains/JetBrainsMono/releases/download/v$JBM_VERSION/$JBM_ASSET"
+echo "==> 下载 JetBrains Mono $JBM_VERSION"
+if [ -f "$CACHE/$JBM_ASSET" ]; then
+  echo "  使用缓存 $CACHE/$JBM_ASSET"
+  cp "$CACHE/$JBM_ASSET" "$WORK/$JBM_ASSET"
+elif command -v gh >/dev/null 2>&1; then
+  gh release download "v$JBM_VERSION" -R JetBrains/JetBrainsMono -p "$JBM_ASSET" -D "$WORK" --clobber
+  mkdir -p "$CACHE" && cp "$WORK/$JBM_ASSET" "$CACHE/$JBM_ASSET" 2>/dev/null || true
+else
+  python3 - "$JBM_URL" "$WORK/$JBM_ASSET" <<'PYURL'
+import sys, urllib.request
+urllib.request.urlretrieve(sys.argv[1], sys.argv[2])
+PYURL
+fi
+
+mkdir -p "$WORK/jbm"
+7z x -y -o"$WORK/jbm" "$WORK/$JBM_ASSET" "fonts/ttf/JetBrainsMono-Regular.ttf" >/dev/null
+
+echo "==> 子集 JetBrains Mono Regular"
+# 只保留等宽字体常见的拉丁、希腊、西里尔与符号区；中文与全角标点由更纱黑体回退
+JBM_UNI="U+0020-007E,U+00A0-00FF,U+0100-017F,U+0370-03FF,U+0400-04FF,U+2000-206F,U+20A0-20CF,U+2100-214F,U+2190-21FF,U+2200-22FF,U+2300-23FF,U+2500-257F,U+25A0-25FF,U+2600-26FF"
+python3 -m fontTools.subset "$WORK/jbm/fonts/ttf/JetBrainsMono-Regular.ttf" \
+  --unicodes="$JBM_UNI" --output-file="$WORK/jetbrains-mono-regular.woff2" \
+  --flavor=woff2 --layout-features="kern,liga,ccmp,calt" --no-hinting
+
+JBM_HASH=$(sha256sum "$WORK/jetbrains-mono-regular.woff2" | cut -c1-8)
+JBM_NAME="jetbrains-mono-regular.$JBM_HASH.woff2"
+rm -f "$OUT"/jetbrains-mono-regular*.woff2
+cp "$WORK/jetbrains-mono-regular.woff2" "$OUT/$JBM_NAME"
+python3 - "$JBM_NAME" <<'PYCSS'
+import re, sys
+name = sys.argv[1]
+path = 'docs/.vitepress/theme/custom.css'
+css = open(path, encoding='utf-8').read()
+css = re.sub(r"/fonts/jetbrains-mono-regular(\.[0-9a-f]{8})?\.woff2",
+             "/fonts/%s" % name, css)
+open(path, 'w', encoding='utf-8').write(css)
+PYCSS
+
+ls -lh "$OUT"/sarasa-gothic-sc-* "$OUT"/jetbrains-mono-regular*
 echo "==> 完成，记得 npm run build"

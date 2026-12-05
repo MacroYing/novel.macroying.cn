@@ -20,10 +20,22 @@
   font-display: swap;
 }
 
+/* ---------- 代码字体：JetBrains Mono（子集 woff2，缺字回退到更纱黑体 SC） ---------- */
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono-regular.5c328311.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* 正文与标题统一用更纱黑体；子集外的字回退到系统中文黑体 */
 :root {
   --vp-font-family-base: 'Sarasa Gothic SC', 'Source Han Sans SC', 'Noto Sans CJK SC',
     'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* 代码用 JetBrains Mono；其中没有的中文/全角字符回退到更纱黑体 */
+  --vp-font-family-mono: 'JetBrains Mono', 'Sarasa Gothic SC', ui-monospace, SFMono-Regular,
+    Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 }
 
 /* ---------- 主题色：绿色 ---------- */

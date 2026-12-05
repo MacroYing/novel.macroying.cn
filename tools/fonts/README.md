@@ -1,6 +1,6 @@
 # 字体子集说明
 
-站内正文与标题统一使用更纱黑体 SC（Sarasa Gothic SC），自托管为子集化的 woff2。
+站内正文与标题使用更纱黑体 SC（Sarasa Gothic SC），代码块使用 JetBrains Mono（其中没有的中文与全角字符回退到更纱黑体），两者都自托管为子集化的 woff2。
 
 - 上游：<https://github.com/be5invis/Sarasa-Gothic>，版本 v1.0.44，来源 asset `SarasaGothicSC-TTF-1.0.44.7z`
 - 授权：SIL Open Font License 1.1（随站点发布在 `docs/public/fonts/OFL-SarasaGothic.txt`）
@@ -11,6 +11,7 @@
 | --- | --- | --- |
 | `docs/public/fonts/sarasa-gothic-sc-regular.<hash>.woff2` | ~1.2MB | 常规字重子集 |
 | `docs/public/fonts/sarasa-gothic-sc-bold.<hash>.woff2` | ~1.3MB | 粗体子集 |
+| `docs/public/fonts/jetbrains-mono-regular.<hash>.woff2` | ~38KB | 代码字体子集 |
 
 文件名里的 `<hash>` 是子集文件内容的前 8 位 sha256，由 `tools/build-fonts.sh` 自动写入
 `docs/.vitepress/theme/custom.css` 的 `@font-face` 地址，避免浏览器缓存旧字体。
@@ -24,6 +25,14 @@
 
 缺字时的表现：浏览器回退到字体栈里的系统中文黑体（思源黑体 / Noto Sans CJK / 苹方 /
 微软雅黑），只有生僻字（如扩展 A/B 区汉字、龘）会如此，阅读影响极小。
+
+## 代码字体（JetBrains Mono）
+
+- 上游：<https://github.com/JetBrains/JetBrainsMono>，版本 v2.304，来源 asset `JetBrainsMono-2.304.zip`
+- 授权：SIL Open Font License 1.1（`docs/public/fonts/OFL-JetBrainsMono.txt`）
+- 字符集：ASCII、拉丁补充与扩展 A、希腊、西里尔、常用标点、货币、箭头、数学符号、
+  制表符、几何图形等区间；中文与全角标点不在其中，由字体栈里的下一项更纱黑体补上
+- 字体栈：`'JetBrains Mono', 'Sarasa Gothic SC', ui-monospace, …`（覆盖 `--vp-font-family-mono`）
 
 ## 重新生成
 
@@ -51,5 +60,6 @@ npm run build
 `docs/.vitepress/theme/custom.css` 顶部：
 
 - `@font-face` 声明 `'Sarasa Gothic SC'` 的 400 / 700 两个字重
-- 覆盖 VitePress 变量 `--vp-font-family-base`，正文、标题、导航全部继承；等宽字体
-  （代码块）保持 `--vp-font-family-mono` 不变
+- `@font-face` 声明 `'JetBrains Mono'` 的 400 字重
+- 覆盖 VitePress 变量 `--vp-font-family-base`（正文、标题、导航）与
+  `--vp-font-family-mono`（代码块、行内代码），前者以更纱黑体开头，后者以 JetBrains Mono 开头
