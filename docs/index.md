@@ -11,7 +11,7 @@ hero:
   actions:
     - theme: brand
       text: 开始阅读
-      link: /wujieyoubian/
+      link: /bounbo/
     - theme: alt
       text: 设定集
       link: /settings/
@@ -26,7 +26,7 @@ features:
   - icon: auto_stories
     title: 无界有边
     details: 长篇连载，按章更新，目录随内容补充。
-    link: /wujieyoubian/
+    link: /bounbo/
   - icon: library_books
     title: 设定集
     details: 世界观、人物与名词的设定整理，便于查阅。

@@ -28,7 +28,7 @@ export default defineConfig({
 
     nav: [
       { text: '首页', link: '/' },
-      { text: '无界有边', link: '/wujieyoubian/' },
+      { text: '无界有边', link: '/bounbo/' },
       { text: '设定集', link: '/settings/' },
       { text: '短篇', link: '/stories/' },
       { text: '关于', link: '/about.html' },
@@ -38,7 +38,7 @@ export default defineConfig({
     // 标题取 frontmatter title，没有则取第一个一级标题；
     // 顺序可用 frontmatter order 指定，缺省按文件名自然排序。
     sidebar: {
-      '/wujieyoubian/': [{ text: '无界有边', items: sectionSidebar('wujieyoubian') }],
+      '/bounbo/': [{ text: '无界有边', items: sectionSidebar('bounbo') }],
       '/settings/': [{ text: '设定集', items: sectionSidebar('settings') }],
       '/stories/': [{ text: '短篇', items: sectionSidebar('stories') }],
       '/': [
