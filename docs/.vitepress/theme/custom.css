@@ -592,6 +592,9 @@ fn-ref::part(popover) {
   border-radius: 0.7rem;
   background: var(--vp-c-bg-soft);
   box-shadow: 0 10px 30px rgb(0 0 0 / 12%);
+  /* 库对浮层用了 all: initial，会把字体重置成浏览器默认字体，这里显式接回全站字体 */
+  font-family: var(--vp-font-family-base);
+  font-weight: 400;
   font-size: 0.82rem;
   line-height: 1.7;
   color: var(--vp-c-text-2);
