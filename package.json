@@ -13,6 +13,7 @@
     "deploy": "deno -Ar https://host.retiehe.com/cli deploy"
   },
   "devDependencies": {
+    "@w0s/footnote-reference-popover": "^8.1.0",
     "vitepress": "2.0.0-alpha.21"
   }
 }

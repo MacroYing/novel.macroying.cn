@@ -472,3 +472,136 @@
     gap: 0.3rem 0.6rem;
   }
 }
+
+/* ---------- 脚注 ---------- */
+/* 正文末尾的注释列表：由 markdown-it-footnote 生成，位置固定在正文下方 */
+.footnotes {
+  margin-top: 2.6rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--vp-c-divider);
+  font-size: 0.86rem;
+  line-height: 1.75;
+  color: var(--vp-c-text-2);
+}
+
+/* 自带的分隔线换成 .footnotes 的上边框，避免出现两条线 */
+hr.footnotes-sep {
+  display: none;
+}
+
+.footnotes-list {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.footnote-item {
+  margin: 0.35rem 0;
+}
+
+.footnote-item p {
+  margin: 0;
+}
+
+.footnote-item .footnote-backref {
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+  opacity: 0.8;
+}
+
+/* 正文里的引用数字：圆形小标记 */
+.footnote-ref {
+  margin-left: 0.12em;
+  font-size: 0.8em;
+  line-height: 0;
+  vertical-align: super;
+}
+
+/* 空的锚点只用来定位，不显示 */
+.footnote-ref .footnote-anchor {
+  display: none;
+}
+
+/* 小圆点：挂载到 fn-ref 里的引用链接 */
+.footnote-ref a[slot='anchor'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.4em;
+  height: 1.4em;
+  padding: 0 0.28em;
+  border-radius: 999px;
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1) !important;
+  font-size: 0.82em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none !important;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.footnote-ref a[slot='anchor']:hover {
+  background: var(--vp-c-brand-1);
+  color: #fff !important;
+}
+
+/* 点击数字弹出的浮层（在 fn-ref 的 shadow DOM 里，用 ::part 定制） */
+fn-ref::part(popover) {
+  /* 用 fixed：absolute 时定位基准是整个文档，页面还能继续往下滚，
+     浏览器就不会给浮层做垂直翻转，贴着屏幕下边缘时会被裁掉。 */
+  position: fixed;
+  max-width: min(22rem, 88vw);
+  padding: 0.7rem 1.7rem 0.7rem 0.95rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 0.7rem;
+  background: var(--vp-c-bg-soft);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 12%);
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--vp-c-text-2);
+  /* 贴着屏幕下边缘时翻到上方，横向放不下时再横向翻转 */
+  position-try: flip-block, flip-inline;
+}
+
+fn-ref::part(popover__content) {
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+fn-ref p {
+  margin: 0;
+}
+
+/* 同一处注释被多次引用时，列表里只保留一个返回箭头 */
+.footnote-item a.footnote-backref ~ a.footnote-backref {
+  display: none;
+}
+
+/* 浮层里不再需要「返回正文」的箭头 */
+fn-ref .footnote-backref {
+  display: none;
+}
+
+/* 右上角的关闭按钮 */
+fn-ref::part(popover__hide) {
+  position: absolute;
+  top: 0.15rem;
+  right: 0.15rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  padding: 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+  background: var(--vp-c-bg);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 10%);
+  color: var(--vp-c-text-3);
+  font-size: 0.9rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+fn-ref::part(popover__hide):hover {
+  background: var(--vp-c-default-soft);
+  color: var(--vp-c-text-1);
+}
