@@ -58,7 +58,7 @@
 /* 只有首页特性卡片用到；再次增删图标时用 tools/build-icons.sh 重新生成 */
 @font-face {
   font-family: 'Material Symbols Rounded';
-  src: url('/fonts/material-symbols-rounded.5af9a1f2.woff2') format('woff2');
+  src: url('/fonts/material-symbols-rounded.cf9506db.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -305,12 +305,28 @@
 
 /* 章首字数与预计阅读时间（由 chapter-meta.ts 插入） */
 .vp-doc p.chapter-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 1.15rem;
   text-indent: 0 !important;
-  text-align: center;
+  text-align: left;
   font-size: 0.78rem;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   color: var(--vp-c-text-3);
-  margin: 0.15em 0 2.2em;
+  margin: 0.15em 0 2.1em;
+}
+
+.chapter-stats__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+}
+
+.chapter-stats__icon {
+  font-size: 1.02rem;
+  color: var(--vp-c-text-3);
+  opacity: 0.85;
 }
 
 /* 题记 / 引用 */

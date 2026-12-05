@@ -84,8 +84,10 @@ export function applyChapterStats(): void {
   }
 
   const minutes = Math.max(1, Math.round(count / WORDS_PER_MINUTE))
-  const p = document.createElement('p')
-  p.className = 'chapter-stats'
-  p.textContent = `全文约 ${count.toLocaleString('zh-CN')} 字 · 预计阅读 ${minutes} 分钟`
-  title.insertAdjacentElement('afterend', p)
+  const stats = document.createElement('p')
+  stats.className = 'chapter-stats'
+  stats.innerHTML =
+    `<span class="chapter-stats__item"><span class="ms-icon chapter-stats__icon">article</span>全文约 ${count.toLocaleString('zh-CN')} 字</span>` +
+    `<span class="chapter-stats__item"><span class="ms-icon chapter-stats__icon">timer</span>预计阅读 ${minutes} 分钟</span>`
+  title.insertAdjacentElement('afterend', stats)
 }
