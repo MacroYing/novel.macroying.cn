@@ -38,6 +38,15 @@ function readMeta(file: string): { title?: string; order?: number } {
   return { title, order }
 }
 
+/** 文件名里的这些字符会破坏 URL（# 会被当成锚点、空格/问号要转义），构建时提醒改名 */
+const UNSAFE_NAME = /[%#?\[\]"<>\\^`{|}]|\s/
+
+function warnUnsafeName(name: string): void {
+  if (UNSAFE_NAME.test(name)) {
+    console.warn(`[sidebar] 文件名或目录名含有会破坏网址的字符，建议改成连字符：${name}`)
+  }
+}
+
 /** 一个目录下的 .md 文件（排除 index.md、_ 与 . 开头） */
 function markdownFiles(dir: string): string[] {
   if (!fs.existsSync(dir)) return []
@@ -51,7 +60,10 @@ function markdownFiles(dir: string): string[] {
         !entry.name.startsWith('_') &&
         !entry.name.startsWith('.'),
     )
-    .map((entry) => entry.name)
+    .map((entry) => {
+      warnUnsafeName(entry.name)
+      return entry.name
+    })
 }
 
 /** 子目录（排除 . 与 _ 开头），按目录名自然排序后交给调用方再按 order 排 */
@@ -65,7 +77,10 @@ function subdirectories(dir: string): string[] {
         !entry.name.startsWith('_') &&
         !entry.name.startsWith('.'),
     )
-    .map((entry) => entry.name)
+    .map((entry) => {
+      warnUnsafeName(entry.name)
+      return entry.name
+    })
 }
 
 interface Chapter {
@@ -91,11 +106,16 @@ function collectChapters(dir: string): Chapter[] {
     )
 }
 
+/** 文件名里可能有 # ? 空格 等字符，直接拼进 URL 会被当成锚点或查询串 */
+function urlSegment(name: string): string {
+  return name.replace(/[%#?\[\]"<>\\^`{|}\s]/g, (ch) => encodeURIComponent(ch))
+}
+
 /** 章节数组 → 侧边栏条目 */
 function toItems(chapters: Chapter[], base: string): SidebarItem[] {
   return chapters.map((chapter) => ({
     text: chapter.text,
-    link: `${base}${chapter.name.replace(/\.md$/, '')}`,
+    link: `${base}${urlSegment(chapter.name.replace(/\.md$/, ''))}`,
   }))
 }
 
@@ -139,7 +159,7 @@ export function sectionSidebar(section: string): SidebarItem[] {
   for (const volume of volumes) {
     items.push({
       text: volume.meta.title ?? volume.name,
-      link: volume.hasIndex ? `${base}${volume.name}/` : undefined,
+      link: volume.hasIndex ? `${base}${urlSegment(volume.name)}/` : undefined,
       items: volume.chapters,
       collapsed: false,
     })
