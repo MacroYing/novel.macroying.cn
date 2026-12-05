@@ -2,6 +2,7 @@ import { nextTick } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import Layout from './Layout.vue'
 import { applyTextSpacing, type SpaceTextSpacer } from './spacing'
+import { applyChapterStats } from './chapter-meta'
 import './custom.css'
 
 const isBrowser = typeof window !== 'undefined'
@@ -96,6 +97,7 @@ export default {
       await nextTick()
       wrapFootnoteRefs()
       await applySpacing()
+      applyChapterStats()
     }
   },
 }

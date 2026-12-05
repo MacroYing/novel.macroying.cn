@@ -303,6 +303,16 @@
   margin: 0 0 2.2em;
 }
 
+/* 章首字数与预计阅读时间（由 chapter-meta.ts 插入） */
+.vp-doc p.chapter-stats {
+  text-indent: 0 !important;
+  text-align: center;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--vp-c-text-3);
+  margin: 0.15em 0 2.2em;
+}
+
 /* 题记 / 引用 */
 .vp-doc blockquote {
   margin: 1.2em 0 1.6em;
