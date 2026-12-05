@@ -95,7 +95,7 @@ function collectChapters(dir: string): Chapter[] {
 function toItems(chapters: Chapter[], base: string): SidebarItem[] {
   return chapters.map((chapter) => ({
     text: chapter.text,
-    link: `${base}${chapter.name.replace(/\.md$/, '.html')}`,
+    link: `${base}${chapter.name.replace(/\.md$/, '')}`,
   }))
 }
 
