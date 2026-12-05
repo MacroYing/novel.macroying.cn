@@ -1,7 +1,30 @@
 /* =============================================
    绿色主题 · 文档式版式（版式参考 officetool.plus）
-   字体用 VitePress 自带的 Inter + 系统中文字体
+   字体：自托管的更纱黑体 SC 子集（tools/build-fonts.sh 生成）
    ============================================= */
+
+/* ---------- 字体：更纱黑体 SC（子集 woff2，覆盖通用规范汉字表 + 站点用字） ---------- */
+@font-face {
+  font-family: 'Sarasa Gothic SC';
+  src: url('/fonts/sarasa-gothic-sc-regular.e4d4cd66.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sarasa Gothic SC';
+  src: url('/fonts/sarasa-gothic-sc-bold.75b4eef9.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 正文与标题统一用更纱黑体；子集外的字回退到系统中文黑体 */
+:root {
+  --vp-font-family-base: 'Sarasa Gothic SC', 'Source Han Sans SC', 'Noto Sans CJK SC',
+    'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
 
 /* ---------- 主题色：绿色 ---------- */
 :root {
