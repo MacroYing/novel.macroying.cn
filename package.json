@@ -15,5 +15,8 @@
   "devDependencies": {
     "@w0s/footnote-reference-popover": "^8.1.0",
     "vitepress": "2.0.0-alpha.21"
+  },
+  "dependencies": {
+    "pangu": "^11.0.0"
   }
 }

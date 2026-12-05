@@ -1,6 +1,7 @@
 import { nextTick } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import Layout from './Layout.vue'
+import { applyTextSpacing, type SpaceTextSpacer } from './spacing'
 import './custom.css'
 
 const isBrowser = typeof window !== 'undefined'
@@ -37,6 +38,20 @@ if (isBrowser) {
   })
 }
 
+// 中西文自动加空格：pangu.js 只在浏览器端按需加载，渲染完成后统一处理文本节点
+let panguSpacer: SpaceTextSpacer | null = null
+
+async function applySpacing() {
+  if (!panguSpacer) {
+    const mod = (await import('pangu/browser')) as unknown as {
+      default?: SpaceTextSpacer
+      pangu?: SpaceTextSpacer
+    }
+    panguSpacer = mod.default ?? mod.pangu ?? null
+  }
+  if (panguSpacer) applyTextSpacing(panguSpacer)
+}
+
 /** 把正文里的脚注引用数字包进 <fn-ref>，交给自定义元素接管。 */
 function wrapFootnoteRefs() {
   document.querySelectorAll<HTMLAnchorElement>('.footnote-ref a[href^="#footnote"]').forEach((link) => {
@@ -70,6 +85,7 @@ export default {
     ctx.router!.onAfterRouteChange = async () => {
       await nextTick()
       wrapFootnoteRefs()
+      await applySpacing()
     }
   },
 }
