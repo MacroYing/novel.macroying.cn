@@ -612,6 +612,9 @@ fn-ref::part(popover) {
   /* 用 fixed：absolute 时定位基准是整个文档，页面还能继续往下滚，
      浏览器就不会给浮层做垂直翻转，贴着屏幕下边缘时会被裁掉。 */
   position: fixed;
+  /* 库里的 all: initial 会把 box-sizing 重置成 content-box，
+     JS 量出来的宽度会多出左右 padding 和边框，这里改回 border-box。 */
+  box-sizing: border-box;
   max-width: min(22rem, 88vw);
   padding: 0.7rem 1.7rem 0.7rem 0.95rem;
   border: 1px solid var(--vp-c-divider);
@@ -624,8 +627,11 @@ fn-ref::part(popover) {
   font-size: 0.82rem;
   line-height: 1.7;
   color: var(--vp-c-text-2);
-  /* 贴着屏幕下边缘时翻到上方，横向放不下时再横向翻转 */
-  position-try: flip-block, flip-inline;
+  /* 关掉 CSS anchor positioning：位置与宽度由 footnote-popover.ts 用 JS 计算，
+     避免手机上浮层被挤到数字右侧、宽度只剩一条。 */
+  position-anchor: none;
+  position-area: none;
+  position-try: none;
 }
 
 fn-ref::part(popover__content) {

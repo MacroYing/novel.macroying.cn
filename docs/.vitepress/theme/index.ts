@@ -3,6 +3,7 @@ import DefaultTheme from 'vitepress/theme'
 import Layout from './Layout.vue'
 import { applyTextSpacing, type SpaceTextSpacer } from './spacing'
 import { applyChapterStats } from './chapter-meta'
+import { attachAllFootnotePopovers, attachFootnotePopover, watchFootnotePopovers } from './footnote-popover'
 import './custom.css'
 
 const isBrowser = typeof window !== 'undefined'
@@ -72,6 +73,11 @@ function wrapFootnoteRefs() {
     host.prepend(anchor)
 
     link.replaceWith(host)
+    // 刚插进文档时自定义元素可能还没升级完，这里先试一次；
+    // 再在指针/点击时补一次，保证第一次打开浮层就已经接管定位。
+    attachFootnotePopover(host)
+    host.addEventListener('click', () => attachFootnotePopover(host), true)
+    host.addEventListener('pointerdown', () => attachFootnotePopover(host), { passive: true })
   })
 }
 
@@ -96,8 +102,10 @@ export default {
     ctx.router!.onAfterRouteChange = async () => {
       await nextTick()
       wrapFootnoteRefs()
+      attachAllFootnotePopovers()
       await applySpacing()
-      applyChapterStats()
+      // 章节字数要在 hydration 结束后再插，否则首屏会报 hydration mismatch
+      requestAnimationFrame(() => applyChapterStats())
     }
   },
 }
