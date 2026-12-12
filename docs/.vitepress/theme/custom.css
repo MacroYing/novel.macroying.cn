@@ -824,31 +824,32 @@ html[data-ms-paper='beige']:not(.dark) {
 /* ---------- Material You 数据小组件（栏目首页概览） ---------- */
 /* 按 M3 语义色手写的一小组 token：浅色/暗色/米色分别给值，组件只消费 token */
 :root {
+  /* 中性灰容器（不用品牌绿铺底），绿色只留给图标色块做点缀 */
   --md-sys-color-surface: #ffffff;
-  --md-sys-color-surface-container-low: #f5faf6;
-  --md-sys-color-surface-container: #eef5f0;
-  --md-sys-color-surface-container-high: #e7efe9;
-  --md-sys-color-on-surface: #171d19;
-  --md-sys-color-on-surface-variant: #4b544d;
+  --md-sys-color-surface-container-low: #f4f4f5;
+  --md-sys-color-surface-container: #ededee;
+  --md-sys-color-surface-container-high: #e4e4e6;
+  --md-sys-color-on-surface: #191a1b;
+  --md-sys-color-on-surface-variant: #4f5154;
   --md-sys-color-primary: #18794e;
   --md-sys-color-primary-container: #b8f0cd;
   --md-sys-color-on-primary-container: #00391f;
-  --md-sys-color-outline-variant: #c3cdc5;
+  --md-sys-color-outline-variant: #c8c9cc;
   --md-sys-shape-corner-large: 20px;
   --md-sys-shape-corner-extra-large: 28px;
 }
 
 .dark {
-  --md-sys-color-surface: #0f1310;
-  --md-sys-color-surface-container-low: #1a201c;
-  --md-sys-color-surface-container: #202722;
-  --md-sys-color-surface-container-high: #293027;
-  --md-sys-color-on-surface: #dfe4df;
-  --md-sys-color-on-surface-variant: #bfc9c2;
+  --md-sys-color-surface: #101113;
+  --md-sys-color-surface-container-low: #1b1c1e;
+  --md-sys-color-surface-container: #232426;
+  --md-sys-color-surface-container-high: #2c2d2f;
+  --md-sys-color-on-surface: #e5e6e8;
+  --md-sys-color-on-surface-variant: #c0c3c6;
   --md-sys-color-primary: #3dd68c;
   --md-sys-color-primary-container: #2b5c42;
   --md-sys-color-on-primary-container: #a7f4c0;
-  --md-sys-color-outline-variant: #414944;
+  --md-sys-color-outline-variant: #45474a;
 }
 
 /* 米色纸张：把容器色也换成暖调，保持整体一致 */
