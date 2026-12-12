@@ -1,7 +1,6 @@
 import { nextTick } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import Layout from './Layout.vue'
-import { applyTextSpacing, loadPangu } from './spacing'
 import { applyChapterStats } from './chapter-meta'
 import SectionOverview from './SectionOverview.vue'
 import MarkdownEditor from './MarkdownEditor.vue'
@@ -12,12 +11,6 @@ import './custom.css'
 const isBrowser = typeof window !== 'undefined'
 
 if (isBrowser) setupFootnotePopovers()
-
-/** 中西文自动加空格：pangu.js 只在浏览器端按需加载，渲染完成后统一处理文本节点 */
-async function applySpacing() {
-  const spacer = await loadPangu()
-  if (spacer) applyTextSpacing(spacer)
-}
 
 export default {
   ...DefaultTheme,
@@ -43,7 +36,6 @@ export default {
       await nextTick()
       wrapFootnoteRefs()
       attachAllFootnotePopovers()
-      await applySpacing()
       // 章节字数要在 hydration 结束后再插，否则首屏会报 hydration mismatch
       requestAnimationFrame(() => applyChapterStats())
     }

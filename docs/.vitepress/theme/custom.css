@@ -58,7 +58,7 @@
 /* 只有首页特性卡片用到；再次增删图标时用 tools/build-icons.sh 重新生成 */
 @font-face {
   font-family: 'Material Symbols Rounded';
-  src: url('/fonts/material-symbols-rounded.aeb3b965.woff2') format('woff2');
+  src: url('/fonts/material-symbols-rounded.4df56579.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -1156,32 +1156,145 @@ html[data-ms-paper='beige']:not(.dark) {
   min-width: 0;
 }
 
-.vp-doc .ms-editor .ms-editor__textarea {
-  display: block;
-  width: 100%;
+.vp-doc .ms-editor .ms-editor__monaco {
   height: 62vh;
   min-height: 360px;
-  padding: 16px 18px;
   border: 1px solid var(--ms-outline-variant);
   border-radius: 18px;
   background: var(--ms-surface);
-  color: var(--ms-on-surface);
-  font-family: var(--vp-font-family-mono);
-  font-size: 13.5px;
-  line-height: 1.75;
-  resize: vertical;
-  outline: none;
+  overflow: hidden;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.vp-doc .ms-editor .ms-editor__textarea::placeholder {
+.vp-doc .ms-editor .ms-editor__monaco:focus-within {
+  border-color: var(--ms-on-surface-variant);
+  box-shadow: 0 0 0 3px var(--ms-primary-container);
+}
+
+/* Monaco 自己带背景和边框，圆角交给外层容器裁切 */
+.vp-doc .ms-editor .ms-editor__monaco .monaco-editor,
+.vp-doc .ms-editor .ms-editor__monaco .monaco-editor .overflow-guard {
+  border-radius: 17px;
+}
+
+.vp-doc .ms-editor .ms-editor__loading {
+  margin: 10px 2px 0;
   color: var(--ms-on-surface-variant);
+  font-size: 0.78rem;
+}
+
+/* 空格审查面板 ------------------------------------------------------- */
+.vp-doc .ms-editor__issues {
+  margin-top: 12px;
+}
+
+.vp-doc .ms-editor .ms-editor__issues-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--ms-outline-variant);
+  border-radius: 999px;
+  background: var(--ms-surface);
+  color: var(--ms-on-surface-variant);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.vp-doc .ms-editor .ms-editor__issues-toggle:hover {
+  background: var(--ms-surface-high);
+  color: var(--ms-on-surface);
+}
+
+.vp-doc .ms-editor .ms-editor__issues-toggle .ms-icon {
+  font-size: 1.05rem;
+}
+
+.vp-doc .ms-editor .ms-editor__issues-count {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--ms-surface-high);
+  color: var(--ms-on-surface);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.vp-doc .ms-editor .ms-editor__issues-caret {
+  font-size: 1rem;
   opacity: 0.7;
 }
 
-.vp-doc .ms-editor .ms-editor__textarea:focus-visible {
-  border-color: var(--ms-on-surface-variant);
-  box-shadow: 0 0 0 3px var(--ms-primary-container);
+.vp-doc .ms-editor__issues-body {
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px solid var(--ms-outline-variant);
+  border-radius: 16px;
+  background: var(--ms-surface-low);
+}
+
+.vp-doc .ms-editor__issues-empty {
+  margin: 6px 10px;
+  color: var(--ms-on-surface-variant);
+  font-size: 0.78rem;
+}
+
+.vp-doc .ms-editor__issues-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 220px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: auto;
+}
+
+.vp-doc .ms-editor .ms-editor__issues-list button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ms-on-surface-variant);
+  font-size: 0.76rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.vp-doc .ms-editor .ms-editor__issues-list button:hover {
+  background: var(--ms-surface-high);
+  color: var(--ms-on-surface);
+}
+
+.vp-doc .ms-editor .ms-editor__issues-line {
+  flex: 0 0 auto;
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+}
+
+.vp-doc .ms-editor .ms-editor__issues-text {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vp-doc .ms-editor .ms-editor__issues-kind {
+  flex: 0 0 auto;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--ms-surface-high);
+  color: var(--ms-on-surface);
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.7rem;
 }
 
 .vp-doc .ms-editor .ms-editor__doc {

@@ -66,9 +66,11 @@ docs/                    站点内容
     └── theme/
         ├── index.ts     主题入口
         ├── SectionOverview.vue  Material You 数据小组件
-        ├── MarkdownEditor.vue   /editor 的编辑器界面
+        ├── MarkdownEditor.vue   /editor 的编辑器界面（Monaco Editor）
         ├── editor/
-        │   └── markdown.ts     编辑器用的 Markdown 渲染器（隐藏锚点、脚注、代码组等）
+        │   ├── markdown.ts          编辑器用的 Markdown 渲染器（锚点、脚注、代码组等）
+        │   ├── monaco.ts            Monaco Editor 的按需加载与 worker 配置
+        │   └── spacing-check.ts     中西文空格审查规则
         ├── chapter-meta.ts     章首字数与阅读时间
         ├── text-count.ts       字数统计规则（构建期与前端共用）
         └── custom.css   绿色配色、阅读排版与编辑器样式
@@ -87,7 +89,8 @@ serve.sh / stop.sh       本地后台启停脚本
 - 文件名只用小写英文、数字与连字符（`#`、`?`、空格会破坏网址，构建时会警告）
 - 栏目首页 `docs/bounbo/index.md`、`docs/settings/index.md` 里的 `<SectionOverview />` 会自动统计上次编辑时间、总字数、总节数/条目数（上次编辑取 git 提交时间，非 git 环境退回文件修改时间）
 - 导航与侧边栏配置见 `docs/.vitepress/config.mts`，侧边栏扫描规则见 `docs/.vitepress/sidebar.mts`
-- 想在浏览器里边写边看效果，可以打开 `/editor`（[Markdown 编辑器](/editor)）：支持与 `/markdown` 相同的全部语法，内容只存在本机浏览器，写完复制或下载 `.md` 再放进仓库
+- 想在浏览器里边写边看效果，可以打开 `/editor`（[Markdown 编辑器](/editor)）：编辑区是 Monaco Editor，支持与 `/markdown` 相同的全部语法；内容只存在本机浏览器，写完复制或下载 `.md` 再放进仓库
+- 编辑器会自动审查中文与英文/数字之间是否漏了空格（中文标点不算），有问题的词会显示波浪线，底部「空格审查」给出数量和位置；站点本身不再自动给中西文加空格，正文空格怎么写就怎么显示
 
 ## 协议
 
