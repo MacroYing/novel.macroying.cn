@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import DefaultTheme from 'vitepress/theme'
 import { onMounted, onUnmounted, ref } from 'vue'
+import ReadingSettings from './ReadingSettings.vue'
 
 const Layout = DefaultTheme.Layout
 
@@ -45,6 +46,9 @@ function scrollToTop() {
 
 <template>
   <Layout>
+    <template #nav-bar-content-after>
+      <ReadingSettings />
+    </template>
     <template #layout-top>
       <div class="ms-nav-veil" aria-hidden="true">
         <div class="ms-nav-veil__blur" />

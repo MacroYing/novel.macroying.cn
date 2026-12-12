@@ -12,6 +12,12 @@ export default defineConfig({
 
   head: [
     ['link', { rel: 'icon', href: '/images/favicon.ico' }],
+    // 首屏防闪烁：在样式生效前把上次选过的字体/纸张设置写到 <html> 上
+    [
+      'script',
+      {},
+      `(function(){try{var s=localStorage;if(s.getItem('ms.font')==='system')document.documentElement.setAttribute('data-ms-font','system');if(s.getItem('ms.paper')==='beige')document.documentElement.setAttribute('data-ms-paper','beige');}catch(e){}})();`,
+    ],
     ['meta', { name: 'theme-color', content: '#18794e' }],
     ['meta', { name: 'author', content: 'MacroYing' }],
   ],
