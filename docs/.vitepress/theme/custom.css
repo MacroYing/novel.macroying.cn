@@ -1107,8 +1107,8 @@ html[data-ms-paper='beige']:not(.dark) {
 .vp-doc .ms-editor__toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  padding: 6px;
+  gap: 2px;
+  padding: 5px 6px;
   border-radius: 16px;
   background: var(--ms-surface-container);
   margin-bottom: 14px;
@@ -1119,10 +1119,10 @@ html[data-ms-paper='beige']:not(.dark) {
   align-items: center;
   gap: 5px;
   height: 32px;
-  padding: 0 10px;
+  padding: 0 9px;
   border-radius: 999px;
   color: var(--ms-on-surface-variant);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   transition: background-color 0.2s, color 0.2s;
 }
 
