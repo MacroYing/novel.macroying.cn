@@ -56,6 +56,8 @@ docs/                    站点内容
 │   ├── 2-world/         2 世界设定
 │   └── 3-characters/    3 人物设定
 ├── stories/             短篇
+├── editor.md            Markdown 编辑器（/editor，纯前端，数据只存本机）
+├── markdown.md          Markdown 样式示例（/markdown，不放进导航）
 ├── public/              静态资源（头像、favicon、字体）
 └── .vitepress/
     ├── config.mts       站点标题、导航、侧边栏、搜索
@@ -64,9 +66,12 @@ docs/                    站点内容
     └── theme/
         ├── index.ts     主题入口
         ├── SectionOverview.vue  Material You 数据小组件
+        ├── MarkdownEditor.vue   /editor 的编辑器界面
+        ├── editor/
+        │   └── markdown.ts     编辑器用的 Markdown 渲染器（隐藏锚点、脚注、代码组等）
         ├── chapter-meta.ts     章首字数与阅读时间
         ├── text-count.ts       字数统计规则（构建期与前端共用）
-        └── custom.css   绿色配色与阅读排版
+        └── custom.css   绿色配色、阅读排版与编辑器样式
 tools/build-fonts.sh     字体子集化工具
 serve.sh / stop.sh       本地后台启停脚本
 ```
@@ -82,6 +87,7 @@ serve.sh / stop.sh       本地后台启停脚本
 - 文件名只用小写英文、数字与连字符（`#`、`?`、空格会破坏网址，构建时会警告）
 - 栏目首页 `docs/bounbo/index.md`、`docs/settings/index.md` 里的 `<SectionOverview />` 会自动统计上次编辑时间、总字数、总节数/条目数（上次编辑取 git 提交时间，非 git 环境退回文件修改时间）
 - 导航与侧边栏配置见 `docs/.vitepress/config.mts`，侧边栏扫描规则见 `docs/.vitepress/sidebar.mts`
+- 想在浏览器里边写边看效果，可以打开 `/editor`（[Markdown 编辑器](/editor)）：支持与 `/markdown` 相同的全部语法，内容只存在本机浏览器，写完复制或下载 `.md` 再放进仓库
 
 ## 协议
 

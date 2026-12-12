@@ -58,7 +58,7 @@
 /* 只有首页特性卡片用到；再次增删图标时用 tools/build-icons.sh 重新生成 */
 @font-face {
   font-family: 'Material Symbols Rounded';
-  src: url('/fonts/material-symbols-rounded.38503081.woff2') format('woff2');
+  src: url('/fonts/material-symbols-rounded.aeb3b965.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -934,5 +934,342 @@ html[data-ms-paper='beige']:not(.dark) {
     grid-template-columns: 1fr;
     gap: 10px;
     margin: 16px 0 22px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Markdown 编辑器（/editor）—— 黑白灰 Material You
+ * 只在这个组件内部生效，不会影响正文排版
+ * ------------------------------------------------------------------------ */
+.vp-doc .ms-editor {
+  --ms-surface: #f7f7f8;
+  --ms-surface-low: #f1f1f3;
+  --ms-surface-container: #ececee;
+  --ms-surface-high: #e4e4e6;
+  --ms-on-surface: #1b1b1c;
+  --ms-on-surface-variant: #5b5b5e;
+  --ms-outline: #c8c8cb;
+  --ms-outline-variant: #dedee1;
+  --ms-primary: #1b1b1c;
+  --ms-on-primary: #ffffff;
+  --ms-primary-container: #e2e2e5;
+  --ms-on-primary-container: #1b1b1c;
+  margin: 26px 0 44px;
+  color: var(--ms-on-surface);
+}
+
+.dark .ms-editor {
+  --ms-surface: #141415;
+  --ms-surface-low: #1a1a1c;
+  --ms-surface-container: #212123;
+  --ms-surface-high: #2a2a2d;
+  --ms-on-surface: #e8e8ea;
+  --ms-on-surface-variant: #b4b4b9;
+  --ms-outline: #46464a;
+  --ms-outline-variant: #333336;
+  --ms-primary: #e8e8ea;
+  --ms-on-primary: #141415;
+  --ms-primary-container: #313135;
+  --ms-on-primary-container: #e8e8ea;
+}
+
+.vp-doc .ms-editor button {
+  font-family: inherit;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.vp-doc .ms-editor *,
+.vp-doc .ms-editor *::before,
+.vp-doc .ms-editor *::after {
+  box-sizing: border-box;
+}
+
+/* 编辑器页用满宽：隐藏右侧大纲、放开容器与内容列宽 */
+.VPDoc:not(.has-sidebar):has(.ms-editor) > .container,
+.VPDoc:not(.has-sidebar):has(.ms-editor) .content {
+  max-width: none !important;
+}
+
+.VPDoc:has(.ms-editor) .content-container {
+  max-width: none !important;
+}
+
+.VPDoc:has(.ms-editor) > .container > .aside {
+  display: none;
+}
+
+.vp-doc .ms-editor {
+  max-width: 1180px;
+  margin-inline: auto;
+}
+
+/* 顶部栏 ---------------------------------------------------------------- */
+.vp-doc .ms-editor__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.vp-doc .ms-editor__heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.vp-doc .ms-editor__heading .ms-icon {
+  font-size: 22px;
+  color: var(--ms-on-surface-variant);
+}
+
+.vp-doc .ms-editor__title {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.vp-doc .ms-editor .ms-editor__ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--ms-surface-container);
+  color: var(--ms-on-surface-variant);
+  font-size: 0.75rem;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.vp-doc .ms-editor .ms-editor__ref:hover {
+  background: var(--ms-surface-high);
+  color: var(--ms-on-surface);
+}
+
+.vp-doc .ms-editor .ms-editor__ref .ms-icon {
+  font-size: 15px;
+}
+
+.vp-doc .ms-editor__bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.vp-doc .ms-editor .ms-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: var(--ms-primary-container);
+  color: var(--ms-on-primary-container);
+  font-size: 0.78rem;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.dark .ms-editor .ms-action {
+  background: var(--ms-surface-high);
+}
+
+.vp-doc .ms-editor .ms-action:hover {
+  background: var(--ms-surface-high);
+}
+
+.dark .ms-editor .ms-action:hover {
+  background: var(--ms-outline-variant);
+}
+
+.vp-doc .ms-editor .ms-action--quiet {
+  background: transparent;
+  color: var(--ms-on-surface-variant);
+}
+
+.vp-doc .ms-editor .ms-action--quiet:hover {
+  background: var(--ms-surface-high);
+  color: var(--ms-on-surface);
+}
+
+.vp-doc .ms-editor .ms-action .ms-icon {
+  font-size: 17px;
+}
+
+/* 语法工具条 ------------------------------------------------------------ */
+.vp-doc .ms-editor__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--ms-surface-container);
+  margin-bottom: 14px;
+}
+
+.vp-doc .ms-editor .ms-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  color: var(--ms-on-surface-variant);
+  font-size: 0.72rem;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.vp-doc .ms-editor .ms-tool:hover {
+  background: var(--ms-surface);
+  color: var(--ms-on-surface);
+}
+
+.dark .ms-editor .ms-tool:hover {
+  background: var(--ms-surface-high);
+}
+
+.vp-doc .ms-editor .ms-tool .ms-icon {
+  font-size: 18px;
+}
+
+/* 视图切换（移动端） ---------------------------------------------------- */
+.vp-doc .ms-editor__tabs {
+  display: none;
+}
+
+/* 双栏 ---------------------------------------------------------------- */
+.vp-doc .ms-editor__panes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.vp-doc .ms-editor__pane {
+  min-width: 0;
+}
+
+.vp-doc .ms-editor .ms-editor__textarea {
+  display: block;
+  width: 100%;
+  height: 62vh;
+  min-height: 360px;
+  padding: 16px 18px;
+  border: 1px solid var(--ms-outline-variant);
+  border-radius: 18px;
+  background: var(--ms-surface);
+  color: var(--ms-on-surface);
+  font-family: var(--vp-font-family-mono);
+  font-size: 13.5px;
+  line-height: 1.75;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.vp-doc .ms-editor .ms-editor__textarea::placeholder {
+  color: var(--ms-on-surface-variant);
+  opacity: 0.7;
+}
+
+.vp-doc .ms-editor .ms-editor__textarea:focus-visible {
+  border-color: var(--ms-on-surface-variant);
+  box-shadow: 0 0 0 3px var(--ms-primary-container);
+}
+
+.vp-doc .ms-editor .ms-editor__doc {
+  height: 62vh;
+  min-height: 360px;
+  padding: 18px 20px;
+  border: 1px solid var(--ms-outline-variant);
+  border-radius: 18px;
+  background: var(--ms-surface);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.vp-doc .ms-editor__doc > :first-child {
+  margin-top: 0;
+}
+
+/* 状态栏 ------------------------------------------------------------- */
+.vp-doc .ms-editor__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  color: var(--ms-on-surface-variant);
+  font-size: 0.74rem;
+}
+
+.vp-doc .ms-editor__status > span[aria-hidden='true'] {
+  opacity: 0.5;
+}
+
+.vp-doc .ms-editor__loading {
+  color: var(--ms-on-surface-variant);
+  opacity: 0.8;
+}
+
+/* 移动端：单栏 + 编辑/预览切换 ---------------------------------------- */
+@media (max-width: 900px) {
+  .vp-doc .ms-editor__tabs {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    margin-bottom: 12px;
+    border-radius: 999px;
+    background: var(--ms-surface-container);
+  }
+
+  .vp-doc .ms-editor .ms-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 32px;
+    padding: 0 14px;
+    border-radius: 999px;
+    color: var(--ms-on-surface-variant);
+    font-size: 0.78rem;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .vp-doc .ms-editor .ms-tab--on {
+    background: var(--ms-surface);
+    color: var(--ms-on-surface);
+  }
+
+  .dark .ms-editor .ms-tab--on {
+    background: var(--ms-surface-high);
+  }
+
+  .vp-doc .ms-editor .ms-tab .ms-icon {
+    font-size: 17px;
+  }
+
+  .vp-doc .ms-editor__panes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vp-doc .ms-editor--edit .ms-editor__pane--preview {
+    display: none;
+  }
+
+  .vp-doc .ms-editor--preview .ms-editor__pane--edit {
+    display: none;
+  }
+
+  .vp-doc .ms-editor .ms-editor__textarea,
+  .vp-doc .ms-editor .ms-editor__doc {
+    height: 58vh;
+    min-height: 300px;
   }
 }
