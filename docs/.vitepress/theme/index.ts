@@ -3,6 +3,7 @@ import DefaultTheme from 'vitepress/theme'
 import Layout from './Layout.vue'
 import { applyTextSpacing, type SpaceTextSpacer } from './spacing'
 import { applyChapterStats } from './chapter-meta'
+import SectionOverview from './SectionOverview.vue'
 import { attachAllFootnotePopovers, attachFootnotePopover, watchFootnotePopovers } from './footnote-popover'
 import './custom.css'
 
@@ -86,6 +87,7 @@ export default {
   Layout,
   enhanceApp(ctx: Parameters<NonNullable<typeof DefaultTheme.enhanceApp>>[0]) {
     DefaultTheme.enhanceApp?.(ctx)
+    ctx.app.component('SectionOverview', SectionOverview)
     if (!isBrowser) return
 
     // 地址栏规范化：站点已开启 cleanUrls，手动输入/旧书签里的 .html 地址

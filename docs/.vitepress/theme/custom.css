@@ -58,7 +58,7 @@
 /* 只有首页特性卡片用到；再次增删图标时用 tools/build-icons.sh 重新生成 */
 @font-face {
   font-family: 'Material Symbols Rounded';
-  src: url('/fonts/material-symbols-rounded.cf9506db.woff2') format('woff2');
+  src: url('/fonts/material-symbols-rounded.38503081.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -819,4 +819,119 @@ html[data-ms-paper='beige']:not(.dark) {
 .ms-reading__reset:hover {
   border-color: var(--vp-c-brand-1);
   color: var(--vp-c-text-1);
+}
+
+/* ---------- Material You 数据小组件（栏目首页概览） ---------- */
+/* 按 M3 语义色手写的一小组 token：浅色/暗色/米色分别给值，组件只消费 token */
+:root {
+  --md-sys-color-surface: #ffffff;
+  --md-sys-color-surface-container-low: #f5faf6;
+  --md-sys-color-surface-container: #eef5f0;
+  --md-sys-color-surface-container-high: #e7efe9;
+  --md-sys-color-on-surface: #171d19;
+  --md-sys-color-on-surface-variant: #4b544d;
+  --md-sys-color-primary: #18794e;
+  --md-sys-color-primary-container: #b8f0cd;
+  --md-sys-color-on-primary-container: #00391f;
+  --md-sys-color-outline-variant: #c3cdc5;
+  --md-sys-shape-corner-large: 20px;
+  --md-sys-shape-corner-extra-large: 28px;
+}
+
+.dark {
+  --md-sys-color-surface: #0f1310;
+  --md-sys-color-surface-container-low: #1a201c;
+  --md-sys-color-surface-container: #202722;
+  --md-sys-color-surface-container-high: #293027;
+  --md-sys-color-on-surface: #dfe4df;
+  --md-sys-color-on-surface-variant: #bfc9c2;
+  --md-sys-color-primary: #3dd68c;
+  --md-sys-color-primary-container: #2b5c42;
+  --md-sys-color-on-primary-container: #a7f4c0;
+  --md-sys-color-outline-variant: #414944;
+}
+
+/* 米色纸张：把容器色也换成暖调，保持整体一致 */
+html[data-ms-paper='beige']:not(.dark) {
+  --md-sys-color-surface: #f7f1e3;
+  --md-sys-color-surface-container-low: #f4ecdc;
+  --md-sys-color-surface-container: #f0e7d4;
+  --md-sys-color-surface-container-high: #e9dfc8;
+  --md-sys-color-on-surface: #2f2a21;
+  --md-sys-color-on-surface-variant: #5d5444;
+  --md-sys-color-primary: #18794e;
+  --md-sys-color-primary-container: #cfe6d5;
+  --md-sys-color-on-primary-container: #16392a;
+  --md-sys-color-outline-variant: #d8cdb6;
+}
+
+.ms-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 20px 0 26px;
+}
+
+.ms-stats__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "label icon"
+    "value value";
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 6px;
+  padding: 13px 16px 14px;
+  border-radius: var(--md-sys-shape-corner-large);
+  background-color: var(--md-sys-color-surface-container);
+  transition: background-color 0.2s ease;
+}
+
+.ms-stats__icon {
+  grid-area: icon;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  font-size: 18px;
+}
+
+.vp-doc .ms-stats__label {
+  grid-area: label;
+  margin: 0;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.06em;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.vp-doc .ms-stats__value {
+  grid-area: value;
+  margin: 0;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--md-sys-color-on-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.ms-stats__unit {
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+@media (max-width: 520px) {
+  .ms-stats {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin: 16px 0 22px;
+  }
 }

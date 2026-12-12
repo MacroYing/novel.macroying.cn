@@ -48,13 +48,24 @@ docs/                    站点内容
 ├── about.md             关于
 ├── copyright.md         版权说明
 ├── bounbo/              无界有边（Boundless Borderland，长篇连载）
+│   ├── index.md         栏目首页（数据小组件）
+│   └── 1/               第一卷（卷目录，卷首页为 1/index.md）
 ├── settings/            设定集
+│   ├── index.md         栏目首页（数据小组件）
+│   ├── 1-cosmos/        1 宇宙设定
+│   ├── 2-world/         2 世界设定
+│   └── 3-characters/    3 人物设定
 ├── stories/             短篇
 ├── public/              静态资源（头像、favicon、字体）
 └── .vitepress/
     ├── config.mts       站点标题、导航、侧边栏、搜索
+    ├── data/
+    │   └── sections.data.ts  栏目统计（上次编辑、字数、节数）
     └── theme/
         ├── index.ts     主题入口
+        ├── SectionOverview.vue  Material You 数据小组件
+        ├── chapter-meta.ts     章首字数与阅读时间
+        ├── text-count.ts       字数统计规则（构建期与前端共用）
         └── custom.css   绿色配色与阅读排版
 tools/build-fonts.sh     字体子集化工具
 serve.sh / stop.sh       本地后台启停脚本
@@ -62,12 +73,15 @@ serve.sh / stop.sh       本地后台启停脚本
 
 ## 写作
 
-在 `docs/works/` 下新建 Markdown 文件即可：
+在对应栏目目录里新建 Markdown 文件即可，侧边栏会自动收录：
 
-- 小说 / 散文页在 frontmatter 里写 `pageClass: chapter-page`（首行缩进）
+- 小说 / 散文页在 frontmatter 里写 `pageClass: chapter-page`（首行缩进），章首会自动显示字数与预计阅读时间
 - 诗页写 `pageClass: poem-page`（逐行居中）
-- 三个栏目分别放在 `docs/bounbo/`、`docs/settings/`、`docs/stories/`，导航与侧边栏见 `docs/.vitepress/config.mts`
-- 导航与侧边栏配置见 `docs/.vitepress/config.mts`
+- 长篇按卷分目录：`docs/bounbo/1/`、`docs/bounbo/2/`……卷目录里放 `index.md` 作为卷首页（`title` 即卷名，`order` 决定卷序）；章节目录用 `title` + `order`
+- 设定集按大类分目录：`1-cosmos`、`2-world`、`3-characters`，条目直接建在这些目录里
+- 文件名只用小写英文、数字与连字符（`#`、`?`、空格会破坏网址，构建时会警告）
+- 栏目首页 `docs/bounbo/index.md`、`docs/settings/index.md` 里的 `<SectionOverview />` 会自动统计上次编辑时间、总字数、总节数/条目数（上次编辑取 git 提交时间，非 git 环境退回文件修改时间）
+- 导航与侧边栏配置见 `docs/.vitepress/config.mts`，侧边栏扫描规则见 `docs/.vitepress/sidebar.mts`
 
 ## 协议
 

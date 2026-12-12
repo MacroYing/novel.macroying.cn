@@ -130,7 +130,7 @@ function toItems(chapters: Chapter[], base: string): SidebarItem[] {
 export function sectionSidebar(section: string): SidebarItem[] {
   const dir = path.join(docsRoot, section)
   const base = `/${section}/`
-  const items: SidebarItem[] = [{ text: '目录', link: base }]
+  const items: SidebarItem[] = [{ text: '首页', link: base }]
   if (!fs.existsSync(dir)) return items
 
   // 平铺章节
@@ -160,8 +160,9 @@ export function sectionSidebar(section: string): SidebarItem[] {
     items.push({
       text: volume.meta.title ?? volume.name,
       link: volume.hasIndex ? `${base}${urlSegment(volume.name)}/` : undefined,
-      items: volume.chapters,
-      collapsed: false,
+      ...(volume.chapters.length > 0
+        ? { items: volume.chapters, collapsed: false }
+        : {}),
     })
   }
 
