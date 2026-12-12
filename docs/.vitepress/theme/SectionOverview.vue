@@ -12,14 +12,36 @@ const stats = computed(() => data[props.section])
 const number = new Intl.NumberFormat('zh-CN')
 const pad = (value: number): string => String(value).padStart(2, '0')
 
+// 固定按北京时间显示：构建机可能是 UTC（GitHub Actions 容器），
+// 用服务器本地时区会把 16:13 的提交显示成 08:13。
+const TZ = 'Asia/Shanghai'
+const dateFormat = new Intl.DateTimeFormat('zh-CN', {
+  timeZone: TZ,
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+})
+const timeFormat = new Intl.DateTimeFormat('zh-CN', {
+  timeZone: TZ,
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: false,
+})
+
 const editedAt = computed<{ date: string; time: string } | null>(() => {
   const raw = stats.value?.lastEdited
   if (!raw) return null
   const date = new Date(raw)
   if (Number.isNaN(date.getTime())) return null
+  const parts = Object.fromEntries(
+    dateFormat.formatToParts(date).map((part) => [part.type, part.value]),
+  )
+  const timeParts = Object.fromEntries(
+    timeFormat.formatToParts(date).map((part) => [part.type, part.value]),
+  )
   return {
-    date: `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`,
-    time: `${pad(date.getHours())}:${pad(date.getMinutes())}`,
+    date: `${parts.year}-${parts.month}-${parts.day}`,
+    time: `${pad(Number(timeParts.hour ?? 0))}:${timeParts.minute ?? '00'}`,
   }
 })
 
