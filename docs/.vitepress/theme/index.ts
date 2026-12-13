@@ -23,12 +23,19 @@ export default {
 
     // 地址栏规范化：站点已开启 cleanUrls，手动输入/旧书签里的 .html 地址
     // 统一成无扩展名形式（/index.html → /，/about.html → /about）。
-    const pathname = window.location.pathname
-    if (/\.html$/.test(pathname) && !/^\/404(\.html)?$/.test(pathname)) {
-      const clean = pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '')
-      if (clean !== pathname) {
-        window.history.replaceState(null, '', clean + window.location.search + window.location.hash)
-      }
+    // 404 页做兜底跳转（.html ↔ 无扩展名、目录页去掉尾斜杠）时会带 ms404 参数，
+    // 这里一并清掉，避免地址栏留下痕迹。
+    const { pathname, search, hash } = window.location
+    const params = new URLSearchParams(search)
+    const healed = params.has('ms404')
+    params.delete('ms404')
+    const is404Page = /^\/404(\.html)?$/.test(pathname)
+    const cleanPath = is404Page
+      ? pathname
+      : pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '')
+    const cleanSearch = [...params.keys()].length ? `?${params.toString()}` : ''
+    if (!is404Page && (cleanPath !== pathname || healed || cleanSearch !== search)) {
+      window.history.replaceState(null, '', cleanPath + cleanSearch + hash)
     }
 
     // 首屏与每次客户端路由切换后，新渲染的正文里都要重新包一遍

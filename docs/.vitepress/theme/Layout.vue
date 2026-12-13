@@ -49,6 +49,21 @@ function scrollToTop() {
     <template #nav-bar-content-after>
       <ReadingSettings />
     </template>
+    <template #not-found>
+      <div class="ms-not-found">
+        <p class="ms-not-found__code">404</p>
+        <h1 class="ms-not-found__title">页面不存在</h1>
+        <p class="ms-not-found__text">
+          这个地址没有对应的页面。可能是链接过期，或站内结构调整时移走了内容。
+        </p>
+        <div class="ms-not-found__actions">
+          <a class="ms-not-found__link" href="/">回到首页</a>
+          <a class="ms-not-found__link" href="/bounbo/">无界有边</a>
+          <a class="ms-not-found__link" href="/settings/">设定集</a>
+          <a class="ms-not-found__link" href="/stories/">短篇</a>
+        </div>
+      </div>
+    </template>
     <template #layout-top>
       <div class="ms-nav-veil" aria-hidden="true">
         <div class="ms-nav-veil__blur" />

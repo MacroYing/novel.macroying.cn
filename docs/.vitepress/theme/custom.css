@@ -1386,3 +1386,62 @@ html[data-ms-paper='beige']:not(.dark) {
     min-height: 300px;
   }
 }
+
+
+/* ---------- 404 ---------- */
+.ms-not-found {
+  margin: 0 auto;
+  max-width: 32rem;
+  padding: 5rem 24px 6rem;
+  text-align: center;
+}
+
+.ms-not-found__code {
+  margin: 0;
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: var(--vp-c-brand-1);
+}
+
+.ms-not-found__title {
+  margin: 0.4rem 0 0;
+  border-top: none;
+  padding-top: 0;
+  font-size: 1.4rem;
+}
+
+.ms-not-found__text {
+  margin: 0.9rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--vp-c-text-2);
+}
+
+.ms-not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 1.6rem;
+}
+
+.ms-not-found__link {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+  font-size: 0.86rem;
+  color: var(--vp-c-text-1);
+  text-decoration: none;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.ms-not-found__link:hover {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
