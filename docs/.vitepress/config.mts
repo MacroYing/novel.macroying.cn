@@ -22,6 +22,11 @@ export default defineConfig({
     ['meta', { name: 'author', content: 'MacroYing' }],
   ],
 
+  // 正文公式渲染：$$ ... $$ 块级公式、$ ... $ 行内公式，由 MathJax 在构建期转成 SVG。
+  markdown: {
+    math: true,
+  },
+
   // 手机上 inotify 有限，用轮询监听，避免改文件时热更新失效
   vite: {
     server: {

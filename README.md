@@ -9,6 +9,7 @@ MacroYing 的文学小站源码（域名 novel.macroying.cn），基于 **VitePr
 - VitePress 2.0（alpha）+ 默认主题，版式参考 officetool.plus
 - 主题色为绿色（`#18794e → #30a46c`），深色模式自动适配
 - 内置本地搜索、侧边栏目录、上下章翻页
+- MathJax 公式渲染（`$...$` 行内公式、`$$...$$` 块级公式）
 
 ## 本地开发
 
